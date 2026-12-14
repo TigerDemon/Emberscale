@@ -36,13 +36,13 @@ public class ModItems {
 
     // ---- Armor (all unbreakable) ----
     public static final DeferredItem<ArmorItem> EMBER_HELMET = ITEMS.register("emberscale_helmet",
-            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.HELMET, armorProps(ArmorItem.Type.HELMET)));
+            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.HELMET, armorProps()));
     public static final DeferredItem<ArmorItem> EMBER_CHESTPLATE = ITEMS.register("emberscale_chestplate",
-            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.CHESTPLATE, armorProps(ArmorItem.Type.CHESTPLATE)));
+            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.CHESTPLATE, armorProps()));
     public static final DeferredItem<ArmorItem> EMBER_LEGGINGS = ITEMS.register("emberscale_leggings",
-            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.LEGGINGS, armorProps(ArmorItem.Type.LEGGINGS)));
+            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.LEGGINGS, armorProps()));
     public static final DeferredItem<ArmorItem> EMBER_BOOTS = ITEMS.register("emberscale_boots",
-            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.BOOTS, armorProps(ArmorItem.Type.BOOTS)));
+            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.BOOTS, armorProps()));
 
     // ---- Tools (all unbreakable) ----
     public static final DeferredItem<SwordItem> EMBER_SWORD = ITEMS.register("emberscale_sword",
@@ -71,9 +71,9 @@ public class ModItems {
                 .component(DataComponents.UNBREAKABLE, new Unbreakable(true));
     }
 
-    private static Item.Properties armorProps(ArmorItem.Type type) {
+    // Unbreakable, so no durability value is needed.
+    private static Item.Properties armorProps() {
         return new Item.Properties()
-                .durability(type.getDurability(80))
                 .fireResistant()
                 .rarity(Rarity.EPIC)
                 .component(DataComponents.UNBREAKABLE, new Unbreakable(true));
