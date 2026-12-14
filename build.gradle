@@ -43,7 +43,7 @@ tasks.withType(JavaCompile).configureEach {
 
 // Put mod_version from gradle.properties into neoforge.mods.toml, so the version lives in one place.
 tasks.named('processResources', ProcessResources).configure {
-    def replaceProperties = [mod_version: mod_version]
+    def replaceProperties = [mod_version: mod_version, mod_authors: mod_authors]
     inputs.properties(replaceProperties)
     filesMatching('META-INF/neoforge.mods.toml') {
         expand(replaceProperties)
