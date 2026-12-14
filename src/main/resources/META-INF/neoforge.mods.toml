@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="emberscale"
+version="${mod_version}"
+displayName="Emberscale"
+description='''
+The Ender Dragon now drops Ember Scales. Craft ridiculously overpowered red armor, tools and a bow from them.
+'''
+
+[[dependencies.emberscale]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.emberscale]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

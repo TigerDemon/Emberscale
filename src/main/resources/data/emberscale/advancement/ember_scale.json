@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "emberscale:ember_scale"
+    },
+    "title": {
+      "translate": "advancements.emberscale.ember_scale.title"
+    },
+    "description": {
+      "translate": "advancements.emberscale.ember_scale.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "emberscale:ember_scale"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "emberscale:root"
+}

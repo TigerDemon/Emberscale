@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "emberscale:emberscale_sword"
+    },
+    "title": {
+      "translate": "advancements.emberscale.forged.title"
+    },
+    "description": {
+      "translate": "advancements.emberscale.forged.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_gear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "emberscale:emberscale_helmet",
+              "emberscale:emberscale_chestplate",
+              "emberscale:emberscale_leggings",
+              "emberscale:emberscale_boots",
+              "emberscale:emberscale_sword",
+              "emberscale:emberscale_pickaxe",
+              "emberscale:emberscale_axe",
+              "emberscale:emberscale_shovel",
+              "emberscale:emberscale_hoe",
+              "emberscale:emberscale_bow"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "emberscale:ember_scale"
+}

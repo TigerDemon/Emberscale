@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "emberscale:item/emberscale_upgrade_template"
+  }
+}

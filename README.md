@@ -1,0 +1,77 @@
+# Emberscale (NeoForge 1.21.1)
+
+## Build
+**Easiest:** push this folder to a GitHub repo. The workflow in `.github/workflows/build.yml` builds it
+automatically; download the jar from the run's *Artifacts*.
+
+**Locally:** install JDK 21, then run `./gradlew build` (`gradlew.bat build` on Windows). Jar is in `build/libs/`.
+Test with `./gradlew runClient`. If `neo_version` / the ModDevGradle plugin version isn't found, bump to the latest.
+
+## Getting Ember Scales
+- Ender Dragon: 24-32 per kill (configurable)
+- Endermen killed by a player: 2% chance for 1
+- End City treasure chests: 20% chance for 2-6
+
+## Crafting
+1. **Emberscale Upgrade Smithing Template** (crafting table, consumed on each use):
+   ```
+   B S B
+   D N D        S = Ember Scale, D = Diamond, N = Netherite Ingot, B = Obsidian
+   B S B
+   ```
+2. **Smithing Table:** Emberscale Upgrade Smithing Template + **base item** + **Nether Star**:
+
+| Result | Base item |
+|---|---|
+| Emberscale Helmet / Chestplate / Leggings / Boots | Netherite Helmet / Chestplate / Leggings / Boots |
+| Emberscale Sword / Pickaxe / Axe / Shovel / Hoe | Netherite Sword / Pickaxe / Axe / Shovel / Hoe |
+| Emberscale Bow | Bow |
+
+Enchantments on the base item carry over. One of everything costs 10 nether stars, 20 scales, 20 diamonds, 10 netherite ingots and 40 obsidian
+(for the templates), plus 9 pieces of netherite gear and a Bow.
+
+## Gear (all unbreakable)
+- **Armor** (30 armor, 20 toughness, no knockback), crafted in vanilla shapes:
+  - Helmet: Night Vision, Water Breathing
+  - Chestplate: Regeneration III, Resistance III
+  - Leggings: Speed III
+  - Boots: Jump Boost IV, one-block step assist
+  - **Full set:** flight (press **G** to toggle; costs 1 hunger point per 5 s), Strength IV, Haste III, Absorption V, Fire Resistance,
+    flame aura, immunity to fall/fire/explosion/drowning/projectile/dragon breath/magic/wither damage
+- **Tools** (30x mining speed): Sword (~40 dmg, ignites, slows, heals you, lightning that hits every mob near the strike but never players or tamed pets, built-in Looting X),
+  Pickaxe (built-in Fortune X), Shovel/Hoe (single block), Axe (fells whole trees; sneak to chop one log)
+- **Bow:** no arrows needed, 3x draw speed, 3 flaming piercing arrows with a flame trail, ~108 damage each,
+  explode on impact (never breaks blocks, never hurts you)
+
+Food: the Ender Dragon also drops Raw Dragon Beef (`food.dragonBeefDrop`, default 8). Cook it in a furnace, a
+smoker or a campfire to get Dragon Steak (nutrition 100 and 140 saturation; vanilla steak is 8 and 12.8). Both foods show their
+hunger and saturation in the tooltip, and you cannot eat them when the hunger bar is full. Raw Dragon Beef has a
+30% chance to give you the Hunger effect for 30 seconds.
+
+Item tooltips describe each ability. Six advancements are included (Wyrmslayer, Ascendant, ...).
+
+## Config
+`config/emberscale-common.toml` (created on first launch) lets you change scale drop rates, bow damage /
+explosion / draw speed / arrows / piercing, sword healing, lightning chance, damage and radius and built-in Looting level, pickaxe Fortune level, tree felling, flight on/off and hunger cost,
+step assist, damage immunities and the aura. Armor values and tool speed/durability are fixed at registration.
+The flight cost is `armor.flightHungerPerTick` (default 0.005 = one hunger point per 10 s). Flight takes from the
+hunger bar itself, not from saturation.
+
+## Servers / anti-cheat
+Flight uses the vanilla creative-flight ability and step assist uses the vanilla step-height attribute, so most
+anti-cheat plugins that understand vanilla mechanics behave, but some flag them. If yours does, set
+`armor.enableFlight = false` and/or `armor.enableStepAssist = false`, or whitelist the effects. The config is
+per-install; keep the same values on client and server so the bow draw animation matches.
+
+## Textures
+- Item icons are 128x128 pixel art in a black / crimson / gold style. The armor and tool icons are custom art
+  supplied by the mod author; the Ember Scale is also supplied art; the bow (with its three draw frames) and the Upgrade Template were drawn to match.
+- Worn-armor layers are 128x64 (2x vanilla layout) and are the author's own art: layer 1 (helmet, chestplate, arms, boots)
+  and layer 2 (leggings).
+- Replace the PNGs in `assets/emberscale/textures/` to restyle anything.
+- Note: 128x128 icons are heavier than vanilla's 16x16. If you see lag on low-end PCs, downscale the PNGs to 64x64 or 32x32.
+
+## Version
+`mod_version` in `gradle.properties` is the only place the version lives. `neoforge.mods.toml` reads it, and the
+jar is named `emberscale-<version>.jar`. Bump `mod_version` for every change (1.0.0 -> 1.0.1 for a fix, 1.1.0 for
+a new feature).

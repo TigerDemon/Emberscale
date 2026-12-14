@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "DOD",
+    "BSB"
+  ],
+  "key": {
+    "S": {
+      "item": "emberscale:ember_scale"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "O": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "B": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "emberscale:emberscale_upgrade_template",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "emberscale:emberscale_bow"
+    },
+    "title": {
+      "translate": "advancements.emberscale.bowmaster.title"
+    },
+    "description": {
+      "translate": "advancements.emberscale.bowmaster.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_bow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "emberscale:emberscale_bow"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "emberscale:forged"
+}

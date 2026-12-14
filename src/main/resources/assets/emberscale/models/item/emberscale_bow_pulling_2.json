@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "emberscale:item/emberscale_bow_pulling_2"
+  }
+}
