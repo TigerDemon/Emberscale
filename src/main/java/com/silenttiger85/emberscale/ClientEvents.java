@@ -1,4 +1,4 @@
-package com.example.emberscale;
+package com.silenttiger85.emberscale;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;

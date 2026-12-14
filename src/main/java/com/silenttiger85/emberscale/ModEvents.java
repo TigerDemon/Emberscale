@@ -1,4 +1,4 @@
-package com.example.emberscale;
+package com.silenttiger85.emberscale;
 
 import java.util.Locale;
 
@@ -58,6 +58,7 @@ public class ModEvents {
     private static final String FLIGHT_TAG = "emberscale_flight";          // we granted flight
     private static final String FLIGHT_OFF_TAG = "emberscale_flight_off";  // player toggled flight off
     private static final String FLIGHT_DEBT_TAG = "emberscale_flight_debt"; // part of a hunger point not yet paid
+    private static final String FLIGHT_TOGGLE_TAG = "emberscale_flight_toggle_time"; // last accepted toggle (game time)
 
     // ====================== Scale sources ======================
     @SubscribeEvent
@@ -169,9 +170,16 @@ public class ModEvents {
         handleFlight(p, full);
     }
 
-    /** Called by the keybind packet. */
+    /**
+     * Called by the keybind packet. One toggle per second per player, so a client cannot spam the key and
+     * make the server rebuild its abilities many times in one tick. Server game time is used, not tickCount:
+     * tickCount starts again at 0 after a respawn or a new login, which would break a stored tick value.
+     */
     public static void toggleFlight(Player p) {
         CompoundTag data = p.getPersistentData();
+        long now = p.level().getGameTime();
+        if (now - data.getLong(FLIGHT_TOGGLE_TAG) < 20L) return;
+        data.putLong(FLIGHT_TOGGLE_TAG, now);
         boolean nowOff = !data.getBoolean(FLIGHT_OFF_TAG);
         data.putBoolean(FLIGHT_OFF_TAG, nowOff);
         p.displayClientMessage(Component.translatable(nowOff ? "message.emberscale.flight_off" : "message.emberscale.flight_on"), true);

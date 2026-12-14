@@ -1,4 +1,4 @@
-package com.example.emberscale;
+package com.silenttiger85.emberscale;
 
 import java.util.function.Supplier;
 

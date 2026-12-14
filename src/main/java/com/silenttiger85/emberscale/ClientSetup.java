@@ -1,4 +1,4 @@
-package com.example.emberscale;
+package com.silenttiger85.emberscale;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;

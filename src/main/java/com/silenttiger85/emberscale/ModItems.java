@@ -1,4 +1,4 @@
-package com.example.emberscale;
+package com.silenttiger85.emberscale;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;

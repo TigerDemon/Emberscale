@@ -1,4 +1,4 @@
-package com.example.emberscale;
+package com.silenttiger85.emberscale;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;

@@ -1,4 +1,4 @@
-package com.example.emberscale;
+package com.silenttiger85.emberscale;
 
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Tier;
