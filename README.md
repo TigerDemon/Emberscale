@@ -1,5 +1,12 @@
 # Emberscale (NeoForge 1.21.1)
 
+## Install
+1. Install NeoForge for Minecraft 1.21.1. Use version 21.1.172 or newer.
+2. Download the jar from the [releases page](https://github.com/TigerDemon/Emberscale/releases).
+3. Put the jar in the `mods` folder of your game or server.
+
+The mod runs on a client and on a server. Games and servers must use the same config values.
+
 ## Build
 **Easiest:** push this folder to a GitHub repo. The workflow in `.github/workflows/build.yml` builds it
 automatically; download the jar from the run's *Artifacts*.
