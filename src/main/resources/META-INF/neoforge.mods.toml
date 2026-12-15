@@ -1,12 +1,16 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="MIT"
+issueTrackerURL="https://github.com/TigerDemon/Emberscale/issues"
 
 [[mods]]
 modId="emberscale"
 version="${mod_version}"
 displayName="Emberscale"
 authors="${mod_authors}"
+logoFile="emberscale_logo.png"
+logoBlur=false
+displayURL="https://github.com/TigerDemon/Emberscale"
 description='''
 The Ender Dragon now drops Ember Scales. Craft ridiculously overpowered red armor, tools and a bow from them.
 '''
