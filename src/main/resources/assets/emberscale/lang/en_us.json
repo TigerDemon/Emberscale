@@ -21,6 +21,7 @@
   "message.emberscale.flight_on": "Emberscale flight: ON",
   "message.emberscale.flight_off": "Emberscale flight: OFF",
   "message.emberscale.flight_starving": "Emberscale flight: OFF. You have no hunger left. Eat to fly again.",
+  "message.emberscale.config_mismatch": "Emberscale: your config is different from the server config. Copy config/emberscale-common.toml from the server to your game.",
   "tooltip.emberscale.scale": "Dropped by the Ender Dragon. Rare from Endermen and End City chests. Used to craft Upgrade Templates.",
   "item.emberscale.emberscale_upgrade_template": "Emberscale Upgrade Smithing Template",
   "tooltip.emberscale.template": "Smithing Table: Netherite gear (or a Bow) + Nether Star. Consumed on use.",

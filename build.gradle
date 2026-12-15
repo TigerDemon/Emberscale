@@ -48,4 +48,6 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching('META-INF/neoforge.mods.toml') {
         expand(replaceProperties)
     }
+    // Put the license text inside the jar too.
+    from('LICENSE')
 }

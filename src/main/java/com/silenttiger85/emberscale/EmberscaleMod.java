@@ -22,5 +22,6 @@ public class EmberscaleMod {
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToServer(ToggleFlightPayload.TYPE, ToggleFlightPayload.STREAM_CODEC, ToggleFlightPayload::handle);
+        registrar.playToClient(ConfigSyncPayload.TYPE, ConfigSyncPayload.STREAM_CODEC, ConfigSyncPayload::handle);
     }
 }

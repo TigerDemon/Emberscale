@@ -66,4 +66,33 @@ public class Config {
             .define("armor.enableAuraParticles", true);
 
     public static final ModConfigSpec SPEC = B.build();
+
+    /** One string that changes when any setting changes. Used to compare client and server configs. */
+    public static String signature() {
+        return String.join("|",
+                String.valueOf(DRAGON_SCALES_MIN.get()),
+                String.valueOf(DRAGON_SCALES_MAX.get()),
+                String.valueOf(ENDERMAN_CHANCE.get()),
+                String.valueOf(END_CITY_CHANCE.get()),
+                String.valueOf(DRAGON_BEEF_DROP.get()),
+                String.valueOf(BOW_DAMAGE.get()),
+                String.valueOf(BOW_EXPLOSION.get()),
+                String.valueOf(BOW_DRAW_SPEED.get()),
+                String.valueOf(BOW_ARROWS.get()),
+                String.valueOf(BOW_PIERCE.get()),
+                String.valueOf(BOW_FIRE.get()),
+                String.valueOf(TREE_FELLING.get()),
+                String.valueOf(SWORD_HEAL.get()),
+                String.valueOf(LIGHTNING_CHANCE.get()),
+                String.valueOf(LIGHTNING_DAMAGE.get()),
+                String.valueOf(LIGHTNING_RADIUS.get()),
+                String.valueOf(FORTUNE_LEVEL.get()),
+                String.valueOf(LOOTING_LEVEL.get()),
+                String.valueOf(ENABLE_FLIGHT.get()),
+                String.valueOf(FLIGHT_HUNGER.get()),
+                String.valueOf(ENABLE_STEP_ASSIST.get()),
+                String.valueOf(STEP_ASSIST_BONUS.get()),
+                String.valueOf(ENABLE_IMMUNITIES.get()),
+                String.valueOf(ENABLE_AURA.get()));
+    }
 }

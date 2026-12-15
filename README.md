@@ -1,11 +1,11 @@
 # Emberscale (NeoForge 1.21.1)
 
 ## Install
-1. Install NeoForge for Minecraft 1.21.1. Use version 21.1.172 or newer.
+1. Install NeoForge for Minecraft 1.21.1. Use version 21.1.172. Newer 21.1.x versions are not tested.
 2. Download the jar from the [releases page](https://github.com/TigerDemon/Emberscale/releases).
 3. Put the jar in the `mods` folder of your game or server.
 
-The mod runs on a client and on a server. Games and servers must use the same config values.
+The mod runs on a client and on a server. Games and servers must use the same config values. When they differ, the game shows a warning in chat when you join the server.
 
 ## Build
 **Easiest:** push this folder to a GitHub repo. The workflow in `.github/workflows/build.yml` builds it
@@ -68,7 +68,17 @@ hunger bar itself, not from saturation.
 Flight uses the vanilla creative-flight ability and step assist uses the vanilla step-height attribute, so most
 anti-cheat plugins that understand vanilla mechanics behave, but some flag them. If yours does, set
 `armor.enableFlight = false` and/or `armor.enableStepAssist = false`, or whitelist the effects. The config is
-per-install; keep the same values on client and server so the bow draw animation matches.
+per-install; keep the same values on client and server so the bow draw animation matches. If the values do not match, a chat warning appears when you join. Copy `config/emberscale-common.toml` from the server to your game to fix it.
+
+## Bug reports
+Use the [issue tracker](https://github.com/TigerDemon/Emberscale/issues) to report a bug. Choose **Bug report** and fill in the form. You need:
+- the Emberscale version and the NeoForge version
+- where it happened: single-player game, server or dedicated server
+- what you did and what went wrong
+- your `config/emberscale-common.toml` if settings may matter
+- `logs/latest.log` or the crash report
+
+The full change history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Textures
 - Item icons are 128x128 pixel art in a black / crimson / gold style. The armor and tool icons are custom art

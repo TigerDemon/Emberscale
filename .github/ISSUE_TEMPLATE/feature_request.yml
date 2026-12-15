@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a new item, ability or setting for Emberscale.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want to add?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why would it be useful?
+    validations:
+      required: true
+
+  - type: textarea
+    id: balance
+    attributes:
+      label: How strong should it be?
+      description: Emberscale is an overpowered mod, but say if the idea should be a setting that server owners can change.

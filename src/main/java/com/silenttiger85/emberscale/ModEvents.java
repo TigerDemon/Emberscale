@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -50,8 +51,10 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = EmberscaleMod.MODID)
 public class ModEvents {
@@ -59,6 +62,16 @@ public class ModEvents {
     private static final String FLIGHT_OFF_TAG = "emberscale_flight_off";  // player toggled flight off
     private static final String FLIGHT_DEBT_TAG = "emberscale_flight_debt"; // part of a hunger point not yet paid
     private static final String FLIGHT_TOGGLE_TAG = "emberscale_flight_toggle_time"; // last accepted toggle (game time)
+
+    // ====================== Config check ======================
+    // Send the server's config signature on login. The client compares it with its own config and warns in chat
+    // on a mismatch, so a wrong bow draw animation or flight cost is not a mystery.
+    @SubscribeEvent
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            PacketDistributor.sendToPlayer(player, new ConfigSyncPayload(Config.signature()));
+        }
+    }
 
     // ====================== Scale sources ======================
     @SubscribeEvent
