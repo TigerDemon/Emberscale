@@ -4,14 +4,18 @@ import java.util.Locale;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -23,7 +27,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.WitherSkeleton;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
@@ -31,7 +41,12 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -80,6 +95,12 @@ public class ModEvents {
         Level level = victim.level();
         if (level.isClientSide) return;
 
+        // Beheading: a sword with the enchantment gives a 25% chance for a mob head.
+        Item head = headItem(victim);
+        if (head != null && hasBeheading(event.getSource()) && victim.getRandom().nextDouble() < BEHEADING_CHANCE) {
+            event.getDrops().add(new ItemEntity(level, victim.getX(), victim.getY() + 0.5, victim.getZ(), new ItemStack(head)));
+        }
+
         if (victim instanceof EnderDragon dragon) {
             double x = dragon.getX(), y = dragon.getY(), z = dragon.getZ();
             if (level.dimension() == Level.END) {
@@ -110,12 +131,41 @@ public class ModEvents {
                 meat.setInvulnerable(true);
                 event.getDrops().add(meat);
             }
+            if (hasBeheading(event.getSource()) && dragon.getRandom().nextDouble() < BEHEADING_CHANCE) {
+                ItemEntity skull = new ItemEntity(level, x, y, z, new ItemStack(Items.DRAGON_HEAD));
+                skull.setInvulnerable(true);
+                event.getDrops().add(skull);
+            }
         } else if (victim instanceof EnderMan && event.getSource().getEntity() instanceof Player) {
             if (victim.getRandom().nextDouble() < Config.ENDERMAN_CHANCE.get()) {
                 event.getDrops().add(new ItemEntity(level, victim.getX(), victim.getY() + 0.5, victim.getZ(),
                         new ItemStack(ModItems.EMBER_SCALE.get(), 1)));
             }
         }
+    }
+
+    // ====================== Beheading enchantment ======================
+    private static final double BEHEADING_CHANCE = 0.25;
+    private static final ResourceKey<Enchantment> BEHEADING = ResourceKey.create(Registries.ENCHANTMENT,
+            ResourceLocation.fromNamespaceAndPath(EmberscaleMod.MODID, "beheading"));
+
+    /** Head item for this mob, or null when the mob has no head item. The dragon head is added in onDrops. */
+    private static Item headItem(LivingEntity victim) {
+        if (victim instanceof Creeper) return Items.CREEPER_HEAD;
+        if (victim instanceof WitherSkeleton) return Items.WITHER_SKELETON_SKULL;
+        if (victim instanceof AbstractSkeleton) return Items.SKELETON_SKULL;
+        if (victim instanceof Zombie && !(victim instanceof ZombifiedPiglin)) return Items.ZOMBIE_HEAD;
+        if (victim instanceof AbstractPiglin && !(victim instanceof ZombifiedPiglin)) return Items.PIGLIN_HEAD;
+        return null;
+    }
+
+    /** True when the killer is a player and the sword in their main hand has the Beheading enchantment. */
+    private static boolean hasBeheading(DamageSource source) {
+        if (!(source.getEntity() instanceof Player player)) return false;
+        ItemStack weapon = player.getMainHandItem();
+        if (!weapon.is(ItemTags.SWORDS) && !(weapon.getItem() instanceof SwordItem)) return false;
+        return player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(BEHEADING)
+                .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, weapon) > 0).orElse(false);
     }
 
     @SubscribeEvent
@@ -330,6 +380,13 @@ public class ModEvents {
     }
 
     // ====================== Tooltips ======================
+    private static boolean hasEnchantment(ItemStack stack, ResourceKey<Enchantment> key) {
+        for (Holder<Enchantment> holder : stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).keySet()) {
+            if (holder.is(key)) return true;
+        }
+        return false;
+    }
+
     private static String tooltipKey(Item i) {
         if (i == ModItems.EMBER_SCALE.get()) return "scale";
         if (i == ModItems.EMBER_TEMPLATE.get()) return "template";
@@ -365,6 +422,10 @@ public class ModEvents {
             event.getToolTip().add(Component.translatable("tooltip.emberscale.raw_beef",
                             Math.round(ModItems.RAW_BEEF_HUNGER_CHANCE * 100), ModItems.RAW_BEEF_HUNGER_SECONDS)
                     .withStyle(ChatFormatting.GOLD));
+        }
+        // Beheading comes from our data-driven enchantment, so show what it does on any sword.
+        if (hasEnchantment(event.getItemStack(), BEHEADING)) {
+            event.getToolTip().add(Component.translatable("tooltip.emberscale.beheading").withStyle(ChatFormatting.GRAY));
         }
         String key = tooltipKey(item);
         if (key == null) return;

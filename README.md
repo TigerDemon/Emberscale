@@ -50,6 +50,10 @@ Enchantments on the base item carry over. One of everything costs 10 nether star
 - **Bow:** no arrows needed, 3x draw speed, 3 flaming piercing arrows with a flame trail, ~108 damage each,
   explode on impact (never breaks blocks, never hurts you)
 
+**Beheading** (sword enchantment, max level I): killing a mob with a Beheading sword has a 25% chance to drop its
+head (zombie, skeleton, wither skeleton, creeper, piglin, ender dragon). Get it from the enchanting table, enchanted
+books, librarian trades and loot. It works on all swords, including the Emberscale Sword. The sword tooltip shows the chance.
+
 Food: the Ender Dragon also drops Raw Dragon Beef (`food.dragonBeefDrop`, default 8). Cook it in a furnace, a
 smoker or a campfire to get Dragon Steak (nutrition 100 and 140 saturation; vanilla steak is 8 and 12.8). Both foods show their
 hunger and saturation in the tooltip, and you cannot eat them when the hunger bar is full. Raw Dragon Beef has a

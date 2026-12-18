@@ -45,9 +45,11 @@ public class ModItems {
             () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.BOOTS, armorProps()));
 
     // ---- Tools (all unbreakable) ----
+    // durability() adds MAX_DAMAGE, which the enchanting table needs to accept an item. UNBREAKABLE still stops all damage.
     public static final DeferredItem<SwordItem> EMBER_SWORD = ITEMS.register("emberscale_sword",
             () -> new EmberTools.Sword(ModTiers.EMBER,
-                    toolProps().attributes(SwordItem.createAttributes(ModTiers.EMBER, 23, -2.4F))));
+                    toolProps().durability((int) ModTiers.EMBER.getUses())
+                            .attributes(SwordItem.createAttributes(ModTiers.EMBER, 23, -2.4F))));
     public static final DeferredItem<PickaxeItem> EMBER_PICKAXE = ITEMS.register("emberscale_pickaxe",
             () -> new EmberTools.Pickaxe(ModTiers.EMBER,
                     toolProps().attributes(PickaxeItem.createAttributes(ModTiers.EMBER, 1.0F, -2.8F))));

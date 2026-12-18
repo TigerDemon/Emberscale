@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.14
+- Add the Beheading enchantment for swords: a 25% chance to drop a mob head (zombie, skeleton, wither skeleton, creeper, piglin, ender dragon).
+  Get it from the enchanting table, enchanted books, librarian trades and loot. A tooltip line on the sword shows the chance.
+- Add the Emberscale Sword to the sword item tag and give it the durability data the enchanting table needs, so sword enchantments work on it.
+
 ## 1.1.13
 - Add a chat warning when your config is different from the server config.
 - Add the LICENSE file inside the jar.
