@@ -40,6 +40,8 @@
   "tooltip.emberscale.bow": "No arrows needed. Fires flaming, piercing, exploding volleys.",
   "enchantment.emberscale.beheading": "Beheading",
   "tooltip.emberscale.beheading": "25% chance to drop a mob head.",
+  "enchantment.emberscale.silence": "Silence",
+  "tooltip.emberscale.silence": "Sculk sensors do not hear you.",
   "advancements.emberscale.root.title": "Emberscale",
   "advancements.emberscale.root.description": "Forge power from the scales of a dragon",
   "advancements.emberscale.slay_dragon.title": "Wyrmslayer",

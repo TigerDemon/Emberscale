@@ -54,6 +54,10 @@ Enchantments on the base item carry over. One of everything costs 10 nether star
 head (zombie, skeleton, wither skeleton, creeper, piglin, ender dragon). Get it from the enchanting table, enchanted
 books, librarian trades and loot. It works on all swords, including the Emberscale Sword. The sword tooltip shows the chance.
 
+**Silence** (boots enchantment, max level I): while you wear boots with Silence, sculk sensors, shriekers and
+wardens do not hear you. Get it from the enchanting table, enchanted books, librarian trades and loot. It works on
+all boots, including Emberscale Boots. The boot tooltip shows what it does.
+
 Food: the Ender Dragon also drops Raw Dragon Beef (`food.dragonBeefDrop`, default 8). Cook it in a furnace, a
 smoker or a campfire to get Dragon Steak (nutrition 100 and 140 saturation; vanilla steak is 8 and 12.8). Both foods show their
 hunger and saturation in the tooltip, and you cannot eat them when the hunger bar is full. Raw Dragon Beef has a

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "emberscale:beheading"
+    "emberscale:beheading",
+    "emberscale:silence"
   ]
 }

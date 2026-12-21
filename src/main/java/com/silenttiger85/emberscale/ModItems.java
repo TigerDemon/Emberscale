@@ -41,8 +41,10 @@ public class ModItems {
             () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.CHESTPLATE, armorProps()));
     public static final DeferredItem<ArmorItem> EMBER_LEGGINGS = ITEMS.register("emberscale_leggings",
             () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.LEGGINGS, armorProps()));
+    // durability() adds MAX_DAMAGE, which the enchanting table needs to accept an item. UNBREAKABLE still stops all damage.
     public static final DeferredItem<ArmorItem> EMBER_BOOTS = ITEMS.register("emberscale_boots",
-            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.BOOTS, armorProps()));
+            () -> new ArmorItem(ModArmorMaterials.EMBER_SCALE, ArmorItem.Type.BOOTS,
+                    armorProps().durability(ArmorItem.Type.BOOTS.getDurability(37))));
 
     // ---- Tools (all unbreakable) ----
     // durability() adds MAX_DAMAGE, which the enchanting table needs to accept an item. UNBREAKABLE still stops all damage.

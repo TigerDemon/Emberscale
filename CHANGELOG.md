@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.15
+- Add the Silence enchantment for boots: sculk sensors, shriekers and wardens do not hear you.
+  Get it from the enchanting table, enchanted books, librarian trades and loot. The boot tooltip shows what it does.
+- Emberscale Boots now accept boot enchantments, including Silence.
+
 ## 1.1.14
 - Add the Beheading enchantment for swords: a 25% chance to drop a mob head (zombie, skeleton, wither skeleton, creeper, piglin, ender dragon).
   Get it from the enchanting table, enchanted books, librarian trades and loot. A tooltip line on the sword shows the chance.

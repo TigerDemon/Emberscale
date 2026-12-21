@@ -20,6 +20,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,6 +62,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
+import net.neoforged.neoforge.event.VanillaGameEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -166,6 +168,30 @@ public class ModEvents {
         if (!weapon.is(ItemTags.SWORDS) && !(weapon.getItem() instanceof SwordItem)) return false;
         return player.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(BEHEADING)
                 .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, weapon) > 0).orElse(false);
+    }
+
+    // ====================== Silence enchantment ======================
+    private static final ResourceKey<Enchantment> SILENCE = ResourceKey.create(Registries.ENCHANTMENT,
+            ResourceLocation.fromNamespaceAndPath(EmberscaleMod.MODID, "silence"));
+
+    /** True when the entity wears boots with the Silence enchantment. */
+    private static boolean hasSilence(Entity entity) {
+        if (!(entity instanceof LivingEntity living)) return false;
+        ItemStack boots = living.getItemBySlot(EquipmentSlot.FEET);
+        if (boots.isEmpty()) return false;
+        return entity.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(SILENCE)
+                .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, boots) > 0).orElse(false);
+    }
+
+    /**
+     * Sculk sensors, shriekers and wardens hear game events. Cancel every game event caused by a player
+     * with Silence boots before it reaches any listener, so the player makes no vibrations.
+     */
+    @SubscribeEvent
+    public static void onVanillaGameEvent(VanillaGameEvent event) {
+        if (event.getCause() instanceof Player && hasSilence(event.getCause())) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent
@@ -423,9 +449,12 @@ public class ModEvents {
                             Math.round(ModItems.RAW_BEEF_HUNGER_CHANCE * 100), ModItems.RAW_BEEF_HUNGER_SECONDS)
                     .withStyle(ChatFormatting.GOLD));
         }
-        // Beheading comes from our data-driven enchantment, so show what it does on any sword.
+        // Beheading and Silence are our data-driven enchantments, so show what they do on any item.
         if (hasEnchantment(event.getItemStack(), BEHEADING)) {
             event.getToolTip().add(Component.translatable("tooltip.emberscale.beheading").withStyle(ChatFormatting.GRAY));
+        }
+        if (hasEnchantment(event.getItemStack(), SILENCE)) {
+            event.getToolTip().add(Component.translatable("tooltip.emberscale.silence").withStyle(ChatFormatting.GRAY));
         }
         String key = tooltipKey(item);
         if (key == null) return;
