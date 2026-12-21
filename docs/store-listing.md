@@ -4,7 +4,7 @@ Use this text for the Modrinth and CurseForge pages. Paste the same text on both
 
 ## Short summary
 
-Emberscale for NeoForge 1.21.1: the Ender Dragon drops Ember Scales. Craft unbreakable red armor with flight, tools that fell trees and call lightning, a bow with no arrows, and dragon food.
+Emberscale for NeoForge 1.21.1: the Ender Dragon drops Ember Scales. Craft unbreakable red armor with flight, tools that fell trees and call lightning, a bow with no arrows, and dragon food. Includes the Beheading and Silence enchantments.
 
 ## Categories and tags
 
@@ -13,7 +13,7 @@ Emberscale for NeoForge 1.21.1: the Ender Dragon drops Ember Scales. Craft unbre
 - License: MIT
 - Modrinth categories: adventure, equipment, food, mobs, transportation
 - CurseForge categories: Armor, Tools, Adventure and RPG, Food (pick the closest ones the site offers)
-- Tags: dragon, overpowered, flight, armor, tools, bow, endgame
+- Tags: dragon, overpowered, flight, armor, tools, bow, endgame, enchantments
 
 ## Description
 
@@ -31,6 +31,11 @@ Emberscale for NeoForge 1.21.1: the Ender Dragon drops Ember Scales. Craft unbre
 - **Emberscale tools** (unbreakable, mining speed 30): a sword with ~40 damage, lightning, healing and Looting X; a pickaxe with Fortune X; an axe that fells whole trees; a fast shovel and hoe.
 - **Emberscale Bow**: no arrows needed. 3x draw speed, three flaming piercing arrows per shot, ~108 damage each, and an explosion on impact that never breaks blocks and never hurts you.
 - **Dragon food**: Raw Dragon Beef (30% chance of Hunger for 30 s) and Dragon Steak (100 hunger, 140 saturation). Cook the raw beef in a furnace, smoker or campfire.
+
+**Enchantments**
+- **Beheading** (sword): killing a mob with a Beheading sword has a 25% chance to drop its head (zombie, skeleton, wither skeleton, creeper, piglin, ender dragon). It works on all swords, including the Emberscale Sword.
+- **Silence** (boots): sculk sensors, shriekers and wardens do not hear you. It works on all boots, including Emberscale Boots.
+- Both enchantments can appear in the enchanting table, on enchanted books, in librarian trades and in loot. The item tooltip shows what the enchantment does.
 
 **Config:** `config/emberscale-common.toml` lets you change drop rates, bow settings, sword healing and lightning, tree felling, flight, step assist, damage immunities and the aura. If your config is different from the server config, the game shows a warning in chat when you join.
 
