@@ -33,6 +33,7 @@ Emberscale for NeoForge 1.21.1: the Ender Dragon drops Ember Scales. Craft unbre
 - **Dragon food**: Raw Dragon Beef (30% chance of Hunger for 30 s) and Dragon Steak (100 hunger, 140 saturation). Cook the raw beef in a furnace, smoker or campfire.
 
 **Enchantments**
+- All Emberscale armor, tools and the Emberscale Bow accept normal enchantments in the enchanting table and anvil, for example Protection, Sharpness, Efficiency, Power, Unbreaking and Mending.
 - **Beheading** (sword): killing a mob with a Beheading sword has a 25% chance to drop its head (zombie, skeleton, wither skeleton, creeper, piglin, ender dragon). It works on all swords, including the Emberscale Sword.
 - **Silence** (boots): sculk sensors, shriekers and wardens do not hear you. It works on all boots, including Emberscale Boots.
 - Both enchantments can appear in the enchanting table, on enchanted books, in librarian trades and in loot. The item tooltip shows what the enchantment does.
