@@ -9,6 +9,21 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    // JEI for the dev client only (see localRuntime below). It is not a dependency of the mod.
+    maven {
+        name = "BlameJared"
+        url = "https://maven.blamejared.com/"
+    }
+}
+
+// localRuntime adds a mod to the dev client and server runs only. It is not published with the mod.
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // JEI 19.39.0.372 is the newest JEI for 1.21.1 that supports NeoForge 21.1.172.
+    localRuntime "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
 }
 
 base {

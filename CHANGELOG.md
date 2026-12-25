@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.16
+- All Emberscale armor, tools and the Emberscale Bow now accept normal enchantments in the enchanting table and anvil.
+  This includes Protection, Respiration, Swift Sneak, Sharpness, Efficiency, Fortune, Silk Touch, Power, Unbreaking and Mending.
+  The gear stays unbreakable.
+
 ## 1.1.15
 - Add the Silence enchantment for boots: sculk sensors, shriekers and wardens do not hear you.
   Get it from the enchanting table, enchanted books, librarian trades and loot. The boot tooltip shows what it does.

@@ -50,6 +50,10 @@ Enchantments on the base item carry over. One of everything costs 10 nether star
 - **Bow:** no arrows needed, 3x draw speed, 3 flaming piercing arrows with a flame trail, ~108 damage each,
   explode on impact (never breaks blocks, never hurts you)
 
+All Emberscale armor, tools and the Emberscale Bow accept normal enchantments in the enchanting table and anvil
+(for example Protection, Respiration, Swift Sneak, Sharpness, Efficiency, Fortune, Silk Touch, Power, Unbreaking
+and Mending). The durability data is only there so the game allows enchantments; the gear stays unbreakable.
+
 **Beheading** (sword enchantment, max level I): killing a mob with a Beheading sword has a 25% chance to drop its
 head (zombie, skeleton, wither skeleton, creeper, piglin, ender dragon). Get it from the enchanting table, enchanted
 books, librarian trades and loot. It works on all swords, including the Emberscale Sword. The sword tooltip shows the chance.
