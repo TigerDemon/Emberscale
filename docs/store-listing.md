@@ -28,7 +28,7 @@ Emberscale for NeoForge 1.21.1: the Ender Dragon drops Ember Scales. Craft unbre
 
 **What you can craft**
 - **Emberscale armor** (unbreakable, 30 armor, 20 toughness): helmet, chestplate, leggings and boots with strong effects. The full set gives flight (press **G** to toggle, 1 hunger point per 10 s), Strength IV, Haste III, Absorption V, Fire Resistance, a flame aura and immunity to many damage types.
-- **Emberscale tools** (unbreakable, mining speed 30): a sword with ~40 damage, lightning, healing and Looting X; a pickaxe with Fortune X; an axe that fells whole trees; a fast shovel and hoe.
+- **Emberscale tools** (unbreakable, mining speed 30): a sword with 80 damage, lightning, healing and Looting X; a pickaxe with Fortune X; an axe that fells whole trees; a fast shovel and hoe.
 - **Emberscale Bow**: no arrows needed. 3x draw speed, three flaming piercing arrows per shot, ~108 damage each, and an explosion on impact that never breaks blocks and never hurts you.
 - **Dragon food**: Raw Dragon Beef (30% chance of Hunger for 30 s) and Dragon Steak (100 hunger, 140 saturation). Cook the raw beef in a furnace, smoker or campfire.
 

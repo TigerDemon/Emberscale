@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.17
+- Emberscale Sword attack damage raised from 40 to 80.
+
 ## 1.1.16
 - All Emberscale armor, tools and the Emberscale Bow now accept normal enchantments in the enchanting table and anvil.
   This includes Protection, Respiration, Swift Sneak, Sharpness, Efficiency, Fortune, Silk Touch, Power, Unbreaking and Mending.

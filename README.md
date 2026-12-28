@@ -45,7 +45,7 @@ Enchantments on the base item carry over. One of everything costs 10 nether star
   - Boots: Jump Boost IV, one-block step assist
   - **Full set:** flight (press **G** to toggle; costs 1 hunger point per 10 s), Strength IV, Haste III, Absorption V, Fire Resistance,
     flame aura, immunity to fall/fire/explosion/drowning/projectile/dragon breath/magic/wither damage
-- **Tools** (mining speed 30, about 3.3x netherite): Sword (~40 dmg, ignites, slows, heals you, lightning that hits every mob near the strike but never players or tamed pets, built-in Looting X),
+- **Tools** (mining speed 30, about 3.3x netherite): Sword (80 dmg, ignites, slows, heals you, lightning that hits every mob near the strike but never players or tamed pets, built-in Looting X),
   Pickaxe (built-in Fortune X), Shovel/Hoe (single block), Axe (fells whole trees; sneak to chop one log)
 - **Bow:** no arrows needed, 3x draw speed, 3 flaming piercing arrows with a flame trail, ~108 damage each,
   explode on impact (never breaks blocks, never hurts you)
